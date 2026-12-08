@@ -1,8 +1,18 @@
 import Image from "next/image";
 
-export type BadgeKey = "medicare" | "bulk-billing" | "skin-cancer";
+export type BadgeKey = "medicare" | "bulk-billing" | "skin-cancer" | "phn";
 
-const BADGES: Record<BadgeKey, { src: string; alt: string }> = {
+interface Badge {
+  src: string;
+  alt: string;
+  /** Intrinsic size, for logos that aren't the standard badge shape. */
+  width?: number;
+  height?: number;
+  /** Replaces the shared image classes for this badge only. */
+  imageClassName?: string;
+}
+
+const BADGES: Record<BadgeKey, Badge> = {
   medicare: {
     src: "/images/badge-medicare.png",
     alt: "Medicare",
@@ -14,6 +24,18 @@ const BADGES: Record<BadgeKey, { src: string; alt: string }> = {
   "skin-cancer": {
     src: "/images/badge-skin-cancer.png",
     alt: "Accredited Skin Cancer Doctor — Skin Cancer College Australasia",
+  },
+  phn: {
+    src: "/images/phn-act-capital-health-network.jpg",
+    alt: "PHN ACT and Capital Health Network — An Australian Government Initiative",
+    width: 1280,
+    height: 426,
+    // A wide lockup: drawn larger than the other badges so the required
+    // "An Australian Government Initiative" line stays legible. Wraps to its
+    // own line below lg; sits in the row from lg up (a little smaller between
+    // 1024 and 1279px so the row fits). Note this project's xl is 1440px, hence
+    // the explicit 1280px step. Never recolour or crop it (PHN logo guidelines).
+    imageClassName: "h-auto w-64 sm:w-[26rem] lg:h-28 lg:w-auto min-[1280px]:h-32",
   },
 };
 
@@ -45,9 +67,9 @@ export default function AccreditationBadges({
             <Image
               src={badge.src}
               alt={badge.alt}
-              width={140}
-              height={80}
-              className={imageClassName}
+              width={badge.width ?? 140}
+              height={badge.height ?? 80}
+              className={badge.imageClassName ?? imageClassName}
             />
           </div>
         );
