@@ -10,6 +10,8 @@ interface Badge {
   height?: number;
   /** Replaces the shared image classes for this badge only. */
   imageClassName?: string;
+  /** Replaces the shared card classes for this badge only. */
+  cardClassName?: string;
 }
 
 const BADGES: Record<BadgeKey, Badge> = {
@@ -30,12 +32,13 @@ const BADGES: Record<BadgeKey, Badge> = {
     alt: "PHN ACT and Capital Health Network — An Australian Government Initiative",
     width: 1280,
     height: 426,
-    // A wide lockup: drawn larger than the other badges so the required
-    // "An Australian Government Initiative" line stays legible. Wraps to its
-    // own line below lg; sits in the row from lg up (a little smaller between
-    // 1024 and 1279px so the row fits). Note this project's xl is 1440px, hence
-    // the explicit 1280px step. Never recolour or crop it (PHN logo guidelines).
-    imageClassName: "h-auto w-64 sm:w-[26rem] lg:h-28 lg:w-auto min-[1280px]:h-32",
+    // The image has its own white margin built in, so its card gets less
+    // padding (py-1 + h-20 = 88px, the same as the other cards' p-3 + h-16).
+    // The cards line up while the logo stays large enough for its "An
+    // Australian Government Initiative" line. Never recolour or crop it
+    // (PHN logo guidelines).
+    cardClassName: "rounded-md bg-white px-3 py-1 shadow-sm ring-1 ring-neutral-200",
+    imageClassName: "h-20 w-auto",
   },
 };
 
@@ -63,7 +66,7 @@ export default function AccreditationBadges({
       {badges.map((key) => {
         const badge = BADGES[key];
         return (
-          <div key={key} className={cardClassName}>
+          <div key={key} className={badge.cardClassName ?? cardClassName}>
             <Image
               src={badge.src}
               alt={badge.alt}

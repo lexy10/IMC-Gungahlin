@@ -73,8 +73,7 @@ export default function Footer() {
       <div className="border-t border-darkgreen-800">
         <AccreditationBadges
           badges={["medicare", "bulk-billing", "skin-cancer", "phn"]}
-          // Tighter gaps from 1024 to 1279px so all four badges fit one row.
-          className="mx-auto max-w-7xl px-4 py-8 lg:gap-6 min-[1280px]:gap-10"
+          className="mx-auto max-w-7xl px-4 py-8"
         />
       </div>
 
